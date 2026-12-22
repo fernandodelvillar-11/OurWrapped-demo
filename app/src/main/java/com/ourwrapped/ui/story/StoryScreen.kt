@@ -45,6 +45,7 @@ import com.ourwrapped.R
 import com.ourwrapped.data.model.StoryContent
 import com.ourwrapped.ui.components.StoryButton
 import com.ourwrapped.ui.components.StoryProgressBar
+import com.ourwrapped.ui.story.chapters.CoverSlide
 import com.ourwrapped.ui.theme.HeroNumber
 
 /** Fracción izquierda de la pantalla que retrocede al tocarla (el resto avanza). */
@@ -163,6 +164,16 @@ private fun SlideContent(
     onRestart: () -> Unit,
     onOpenMenu: () -> Unit,
 ) {
+    // Pantallas reales (cada una ocupa toda la pantalla y gestiona sus propios márgenes).
+    when (slide) {
+        is StorySlide.CoverSlide -> {
+            CoverSlide(cover = slide.cover, onStart = onStart)
+            return
+        }
+        else -> Unit
+    }
+
+    // PROVISIONAL: el resto de capítulos, hasta que tengan su pantalla real.
     val palette = slide.palette
     val color = palette.content
     val type = MaterialTheme.typography
@@ -175,13 +186,7 @@ private fun SlideContent(
         verticalArrangement = Arrangement.spacedBy(12.dp, androidx.compose.ui.Alignment.CenterVertically),
     ) {
         when (slide) {
-            is StorySlide.CoverSlide -> {
-                Text(slide.cover.title.uppercase(), style = type.displayLarge, color = color)
-                Text(slide.cover.year.toString(), style = type.headlineLarge, color = palette.accent)
-                Text(slide.cover.tagline, style = type.bodyLarge, color = color)
-                Spacer(Modifier.height(24.dp))
-                StoryButton(stringResource(R.string.story_start), palette, onClick = onStart)
-            }
+            is StorySlide.CoverSlide -> Unit // ya se dibujó arriba
             is StorySlide.IntroSlide -> Text(slide.text, style = type.headlineLarge, color = color)
             is StorySlide.MemorySlide -> {
                 Text(slide.memory.date, style = type.labelMedium, color = color)

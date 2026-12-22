@@ -10,6 +10,9 @@
     <string name="chapter_song">Nuestra canción</string>
     <string name="chapter_letter">Carta final</string>
 
+    <!-- Portada -->
+    <string name="cover_kicker">Un año juntos</string>
+
     <!-- Botones de la historia -->
     <string name="story_start">Comenzar</string>
     <string name="story_view_memory">Ver recuerdo</string>
