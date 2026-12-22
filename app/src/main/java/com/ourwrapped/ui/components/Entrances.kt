@@ -28,17 +28,21 @@ import kotlinx.coroutines.delay
  * las acorta automáticamente.
  */
 
-/** Aparece subiendo suavemente desde abajo. */
+/**
+ * Aparece subiendo suavemente desde abajo.
+ * @param durationMillis más alto = más lento y tranquilo (la carta usa una entrada lenta).
+ */
 @Composable
 fun RiseIn(
     modifier: Modifier = Modifier,
     delayMillis: Int = 0,
     distance: Dp = 32.dp,
+    durationMillis: Int = 700,
     content: @Composable () -> Unit,
 ) {
     val progress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        progress.animateTo(1f, tween(durationMillis = 700, delayMillis = delayMillis, easing = EaseOutCubic))
+        progress.animateTo(1f, tween(durationMillis = durationMillis, delayMillis = delayMillis, easing = EaseOutCubic))
     }
     val distancePx = with(LocalDensity.current) { distance.toPx() }
     Box(

@@ -15,16 +15,13 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -41,9 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.ourwrapped.R
 import com.ourwrapped.data.model.StoryContent
-import com.ourwrapped.ui.components.StoryButton
 import com.ourwrapped.ui.components.StoryProgressBar
 import com.ourwrapped.ui.story.chapters.CoverSlide
 import com.ourwrapped.ui.story.chapters.IntroSlide
@@ -51,6 +46,8 @@ import com.ourwrapped.ui.story.chapters.MemorySlide
 import com.ourwrapped.ui.story.chapters.StatSlide
 import com.ourwrapped.ui.story.chapters.FavoriteSlide
 import com.ourwrapped.ui.story.chapters.SongSlide
+import com.ourwrapped.ui.story.chapters.LetterSlide
+import com.ourwrapped.ui.story.chapters.ClosingSlide
 
 /** Fracción izquierda de la pantalla que retrocede al tocarla (el resto avanza). */
 private const val BACK_TAP_ZONE = 0.3f
@@ -156,9 +153,9 @@ private fun ChapterHeader(slides: List<StorySlide>, current: Int, color: Color) 
 }
 
 /**
- * Dibuja UNA slide según su tipo.
- * PROVISIONAL (hito 3.1): cada rama muestra un contenido básico; en los
- * próximos hitos cada una se reemplaza por la pantalla real de su capítulo.
+ * Dibuja UNA slide según su tipo. Cada capítulo tiene su pantalla en ui/story/chapters/.
+ * Como StorySlide es "sealed", si algún día se añade un tipo nuevo y se olvida aquí,
+ * el proyecto no compila: es imposible dejar una pantalla sin dibujar por error.
  */
 @Composable
 private fun SlideContent(
@@ -168,63 +165,19 @@ private fun SlideContent(
     onRestart: () -> Unit,
     onOpenMenu: () -> Unit,
 ) {
-    // Pantallas reales (cada una ocupa toda la pantalla y gestiona sus propios márgenes).
     when (slide) {
-        is StorySlide.CoverSlide -> {
-            CoverSlide(cover = slide.cover, onStart = onStart)
-            return
-        }
-        is StorySlide.IntroSlide -> {
-            IntroSlide(text = slide.text, palette = slide.palette, showTapHint = slide.showTapHint)
-            return
-        }
-        is StorySlide.MemorySlide -> {
-            MemorySlide(memory = slide.memory, palette = slide.palette, onOpenMemory = { onOpenMemory(slide.memory.id) })
-            return
-        }
-        is StorySlide.StatSlide -> {
-            StatSlide(stat = slide.stat, palette = slide.palette)
-            return
-        }
-        is StorySlide.FavoriteSlide -> {
-            FavoriteSlide(favorite = slide.favorite, palette = slide.palette)
-            return
-        }
-        is StorySlide.SongSlide -> {
-            SongSlide(song = slide.song)
-            return
-        }
-        else -> Unit
-    }
-
-    // PROVISIONAL: el resto de capítulos, hasta que tengan su pantalla real.
-    val palette = slide.palette
-    val color = palette.content
-    val type = MaterialTheme.typography
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.safeDrawing)
-            .padding(horizontal = 24.dp, vertical = 80.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp, androidx.compose.ui.Alignment.CenterVertically),
-    ) {
-        when (slide) {
-            is StorySlide.CoverSlide, is StorySlide.IntroSlide, is StorySlide.MemorySlide,
-            is StorySlide.StatSlide, is StorySlide.FavoriteSlide,
-            is StorySlide.SongSlide -> Unit // ya se dibujaron arriba
-            is StorySlide.LetterSlide -> slide.letter.paragraphs.forEach {
-                Text(it, style = type.bodyLarge, color = color)
-            }
-            is StorySlide.ClosingSlide -> {
-                Text(slide.closing, style = type.headlineLarge, color = color)
-                Spacer(Modifier.height(24.dp))
-                StoryButton(stringResource(R.string.story_restart), palette, onClick = onRestart)
-                TextButton(onClick = onOpenMenu) {
-                    Text(stringResource(R.string.story_explore), style = type.labelLarge, color = color)
-                }
-            }
-        }
+        is StorySlide.CoverSlide -> CoverSlide(cover = slide.cover, onStart = onStart)
+        is StorySlide.IntroSlide -> IntroSlide(text = slide.text, palette = slide.palette, showTapHint = slide.showTapHint)
+        is StorySlide.MemorySlide -> MemorySlide(
+            memory = slide.memory,
+            palette = slide.palette,
+            onOpenMemory = { onOpenMemory(slide.memory.id) },
+        )
+        is StorySlide.StatSlide -> StatSlide(stat = slide.stat, palette = slide.palette)
+        is StorySlide.FavoriteSlide -> FavoriteSlide(favorite = slide.favorite, palette = slide.palette)
+        is StorySlide.SongSlide -> SongSlide(song = slide.song)
+        is StorySlide.LetterSlide -> LetterSlide(letter = slide.letter)
+        is StorySlide.ClosingSlide -> ClosingSlide(closing = slide.closing, onRestart = onRestart, onOpenMenu = onOpenMenu)
     }
 }
 
