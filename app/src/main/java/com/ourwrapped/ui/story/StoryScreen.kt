@@ -49,7 +49,7 @@ import com.ourwrapped.ui.story.chapters.CoverSlide
 import com.ourwrapped.ui.story.chapters.IntroSlide
 import com.ourwrapped.ui.story.chapters.MemorySlide
 import com.ourwrapped.ui.story.chapters.StatSlide
-import com.ourwrapped.ui.theme.HeroNumber
+import com.ourwrapped.ui.story.chapters.FavoriteSlide
 
 /** Fracción izquierda de la pantalla que retrocede al tocarla (el resto avanza). */
 private const val BACK_TAP_ZONE = 0.3f
@@ -185,6 +185,10 @@ private fun SlideContent(
             StatSlide(stat = slide.stat, palette = slide.palette)
             return
         }
+        is StorySlide.FavoriteSlide -> {
+            FavoriteSlide(favorite = slide.favorite, palette = slide.palette)
+            return
+        }
         else -> Unit
     }
 
@@ -202,12 +206,7 @@ private fun SlideContent(
     ) {
         when (slide) {
             is StorySlide.CoverSlide, is StorySlide.IntroSlide, is StorySlide.MemorySlide,
-            is StorySlide.StatSlide -> Unit // ya se dibujaron arriba
-            is StorySlide.FavoriteSlide -> {
-                Text("#${slide.favorite.rank}", style = HeroNumber, color = palette.accent)
-                Text(slide.favorite.title, style = type.displaySmall, color = color)
-                Text(slide.favorite.reason, style = type.bodyLarge, color = color)
-            }
+            is StorySlide.StatSlide, is StorySlide.FavoriteSlide -> Unit // ya se dibujaron arriba
             is StorySlide.SongSlide -> {
                 Text(slide.song.title, style = type.displaySmall, color = color)
                 Text(slide.song.artist, style = type.headlineMedium, color = palette.accent)

@@ -95,9 +95,10 @@ fun buildSlides(content: StoryContent): List<StorySlide> = buildList {
         add(StorySlide.StatSlide(stat, statPalettes[i % statPalettes.size]))
     }
 
-    // Cuenta regresiva estilo Wrapped: del #5 al #1.
+    // Cuenta regresiva estilo Wrapped: del #5 al #1. El #1 (el clímax) siempre en cereza.
     content.favorites.sortedByDescending { it.rank }.forEachIndexed { i, favorite ->
-        add(StorySlide.FavoriteSlide(favorite, alternate(i, SlidePalette.NOCHE, SlidePalette.ROSA)))
+        val palette = if (favorite.rank == 1) SlidePalette.CEREZA else alternate(i, SlidePalette.NOCHE, SlidePalette.ROSA)
+        add(StorySlide.FavoriteSlide(favorite, palette))
     }
 
     add(StorySlide.SongSlide(content.song))

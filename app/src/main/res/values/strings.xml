@@ -13,6 +13,9 @@
     <!-- Portada -->
     <string name="cover_kicker">Un año juntos</string>
 
+    <!-- Momentos favoritos: frase de suspenso antes de revelar el #1 -->
+    <string name="favorite_top_teaser">Y nuestro momento favorito del año es…</string>
+
     <!-- Botones de la historia -->
     <string name="story_start">Comenzar</string>
     <string name="story_tap_hint">Toca para continuar</string>
