@@ -16,6 +16,11 @@
     <!-- Momentos favoritos: frase de suspenso antes de revelar el #1 -->
     <string name="favorite_top_teaser">Y nuestro momento favorito del año es…</string>
 
+    <!-- Nuestra canción -->
+    <string name="song_listen_spotify">Escuchar en Spotify</string>
+    <string name="song_listen_hint">Dale play y vuelve: lo que sigue se lee mejor con música.</string>
+    <string name="link_open_error">No se pudo abrir el enlace</string>
+
     <!-- Botones de la historia -->
     <string name="story_start">Comenzar</string>
     <string name="story_tap_hint">Toca para continuar</string>

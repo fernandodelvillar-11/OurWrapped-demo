@@ -81,15 +81,15 @@ data class Favorite(
     val media: List<MediaItem> = emptyList(),
 )
 
-/** Capítulo 6: nuestra canción. Los botones abren estos enlaces en Spotify/YouTube. */
+/** Capítulo 6: nuestra canción. El botón abre el enlace de Spotify (app o navegador). */
 @Serializable
 data class Song(
     val title: String,
     val artist: String,
     val cover: String,
     val description: String,
+    /** Enlace de la canción, p. ej. "https://open.spotify.com/track/…" (Compartir → Copiar enlace en Spotify). */
     val spotifyUrl: String,
-    val youtubeUrl: String,
 )
 
 /** Capítulo 7: la carta final. */

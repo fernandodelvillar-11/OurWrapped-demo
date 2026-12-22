@@ -64,8 +64,7 @@
     "artist": "[Artista]",
     "cover": "media/cancion-portada.jpg",
     "description": "[Por qué es nuestra canción]",
-    "spotifyUrl": "https://open.spotify.com/",
-    "youtubeUrl": "https://www.youtube.com/"
+    "spotifyUrl": "https://open.spotify.com/"
   },
   "letter": {
     "photo": "media/carta.jpg",

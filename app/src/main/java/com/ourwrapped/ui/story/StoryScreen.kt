@@ -26,7 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -50,6 +50,7 @@ import com.ourwrapped.ui.story.chapters.IntroSlide
 import com.ourwrapped.ui.story.chapters.MemorySlide
 import com.ourwrapped.ui.story.chapters.StatSlide
 import com.ourwrapped.ui.story.chapters.FavoriteSlide
+import com.ourwrapped.ui.story.chapters.SongSlide
 
 /** Fracción izquierda de la pantalla que retrocede al tocarla (el resto avanza). */
 private const val BACK_TAP_ZONE = 0.3f
@@ -189,6 +190,10 @@ private fun SlideContent(
             FavoriteSlide(favorite = slide.favorite, palette = slide.palette)
             return
         }
+        is StorySlide.SongSlide -> {
+            SongSlide(song = slide.song)
+            return
+        }
         else -> Unit
     }
 
@@ -206,11 +211,8 @@ private fun SlideContent(
     ) {
         when (slide) {
             is StorySlide.CoverSlide, is StorySlide.IntroSlide, is StorySlide.MemorySlide,
-            is StorySlide.StatSlide, is StorySlide.FavoriteSlide -> Unit // ya se dibujaron arriba
-            is StorySlide.SongSlide -> {
-                Text(slide.song.title, style = type.displaySmall, color = color)
-                Text(slide.song.artist, style = type.headlineMedium, color = palette.accent)
-            }
+            is StorySlide.StatSlide, is StorySlide.FavoriteSlide,
+            is StorySlide.SongSlide -> Unit // ya se dibujaron arriba
             is StorySlide.LetterSlide -> slide.letter.paragraphs.forEach {
                 Text(it, style = type.bodyLarge, color = color)
             }
@@ -229,14 +231,20 @@ private fun SlideContent(
 /**
  * Oculta las barras del sistema mientras la historia está en pantalla.
  * Deslizar desde el borde las muestra un momento. Al salir de la historia se restauran.
+ *
+ * Se vuelven a ocultar cada vez que la app regresa al frente (onResume): por ejemplo,
+ * al volver de Spotify, que de otro modo podría dejarlas visibles.
  */
 @Composable
 private fun ImmersiveMode() {
     val activity = LocalActivity.current ?: return
-    DisposableEffect(activity) {
-        val controller = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
-        controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+    val controller = remember(activity) {
+        WindowCompat.getInsetsController(activity.window, activity.window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+    }
+    LifecycleResumeEffect(controller) {
         controller.hide(WindowInsetsCompat.Type.systemBars())
-        onDispose { controller.show(WindowInsetsCompat.Type.systemBars()) }
+        onPauseOrDispose { controller.show(WindowInsetsCompat.Type.systemBars()) }
     }
 }
