@@ -48,6 +48,7 @@ import com.ourwrapped.ui.components.StoryProgressBar
 import com.ourwrapped.ui.story.chapters.CoverSlide
 import com.ourwrapped.ui.story.chapters.IntroSlide
 import com.ourwrapped.ui.story.chapters.MemorySlide
+import com.ourwrapped.ui.story.chapters.StatSlide
 import com.ourwrapped.ui.theme.HeroNumber
 
 /** Fracción izquierda de la pantalla que retrocede al tocarla (el resto avanza). */
@@ -180,6 +181,10 @@ private fun SlideContent(
             MemorySlide(memory = slide.memory, palette = slide.palette, onOpenMemory = { onOpenMemory(slide.memory.id) })
             return
         }
+        is StorySlide.StatSlide -> {
+            StatSlide(stat = slide.stat, palette = slide.palette)
+            return
+        }
         else -> Unit
     }
 
@@ -196,12 +201,8 @@ private fun SlideContent(
         verticalArrangement = Arrangement.spacedBy(12.dp, androidx.compose.ui.Alignment.CenterVertically),
     ) {
         when (slide) {
-            is StorySlide.CoverSlide, is StorySlide.IntroSlide, is StorySlide.MemorySlide -> Unit // ya se dibujaron arriba
-            is StorySlide.StatSlide -> {
-                Text(slide.stat.lead, style = type.headlineMedium, color = color)
-                Text(slide.stat.value, style = type.displayMedium, color = color)
-                Text(slide.stat.label.uppercase(), style = type.displaySmall, color = color)
-            }
+            is StorySlide.CoverSlide, is StorySlide.IntroSlide, is StorySlide.MemorySlide,
+            is StorySlide.StatSlide -> Unit // ya se dibujaron arriba
             is StorySlide.FavoriteSlide -> {
                 Text("#${slide.favorite.rank}", style = HeroNumber, color = palette.accent)
                 Text(slide.favorite.title, style = type.displaySmall, color = color)

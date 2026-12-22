@@ -9,6 +9,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.ourwrapped.R
 
@@ -60,11 +61,15 @@ val Typography = Typography(
     labelMedium = TextStyle(fontFamily = Inter, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 1.sp),
 )
 
-/** Número gigante de las estadísticas. Fuera de Material porque ningún estilo estándar es tan grande. */
+/**
+ * Número gigante de las estadísticas. Fuera de Material porque ningún estilo estándar es tan grande.
+ * Interlineado y espaciado en "em" (proporcionales al tamaño): si el texto se reduce para caber,
+ * se reducen con él y no quedan huecos raros.
+ */
 val HeroNumber = TextStyle(
     fontFamily = Bricolage,
     fontWeight = FontWeight.ExtraBold,
     fontSize = 160.sp,
-    lineHeight = 140.sp,
-    letterSpacing = (-6).sp,
+    lineHeight = 0.9.em,
+    letterSpacing = (-0.04).em,
 )
