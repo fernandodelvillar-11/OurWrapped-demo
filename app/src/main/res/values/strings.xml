@@ -19,4 +19,16 @@
     <string name="story_view_memory">Ver recuerdo</string>
     <string name="story_restart">¿Volvemos a empezar?</string>
     <string name="story_explore">Explorar nuestros recuerdos</string>
+
+    <!-- Contadores de fotos y videos. "plurals" elige la forma según el número (1 foto / 2 fotos). -->
+    <plurals name="media_photos">
+        <item quantity="one">%d foto</item>
+        <item quantity="many">%d fotos</item>
+        <item quantity="other">%d fotos</item>
+    </plurals>
+    <plurals name="media_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="many">%d videos</item>
+        <item quantity="other">%d videos</item>
+    </plurals>
 </resources>
