@@ -28,6 +28,11 @@
     <string name="story_restart">¿Volvemos a empezar?</string>
     <string name="story_explore">Explorar nuestros recuerdos</string>
 
+    <!-- Acciones generales (también las leen los lectores de pantalla) -->
+    <string name="action_back">Volver</string>
+    <string name="action_close">Cerrar</string>
+    <string name="memory_not_found">No encontramos este recuerdo</string>
+
     <!-- Contadores de fotos y videos. "plurals" elige la forma según el número (1 foto / 2 fotos). -->
     <plurals name="media_photos">
         <item quantity="one">%d foto</item>

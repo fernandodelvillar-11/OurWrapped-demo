@@ -1,7 +1,6 @@
 package com.ourwrapped.ui.story
 
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -23,7 +22,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -35,10 +33,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
 import com.ourwrapped.data.model.StoryContent
+import com.ourwrapped.ui.components.ImmersiveMode
 import com.ourwrapped.ui.components.StoryProgressBar
 import com.ourwrapped.ui.story.chapters.CoverSlide
 import com.ourwrapped.ui.story.chapters.IntroSlide
@@ -178,26 +174,5 @@ private fun SlideContent(
         is StorySlide.SongSlide -> SongSlide(song = slide.song)
         is StorySlide.LetterSlide -> LetterSlide(letter = slide.letter)
         is StorySlide.ClosingSlide -> ClosingSlide(closing = slide.closing, onRestart = onRestart, onOpenMenu = onOpenMenu)
-    }
-}
-
-/**
- * Oculta las barras del sistema mientras la historia está en pantalla.
- * Deslizar desde el borde las muestra un momento. Al salir de la historia se restauran.
- *
- * Se vuelven a ocultar cada vez que la app regresa al frente (onResume): por ejemplo,
- * al volver de Spotify, que de otro modo podría dejarlas visibles.
- */
-@Composable
-private fun ImmersiveMode() {
-    val activity = LocalActivity.current ?: return
-    val controller = remember(activity) {
-        WindowCompat.getInsetsController(activity.window, activity.window.decorView).apply {
-            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        }
-    }
-    LifecycleResumeEffect(controller) {
-        controller.hide(WindowInsetsCompat.Type.systemBars())
-        onPauseOrDispose { controller.show(WindowInsetsCompat.Type.systemBars()) }
     }
 }

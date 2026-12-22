@@ -13,14 +13,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ourwrapped.R
-import com.ourwrapped.data.model.MediaItem
 import com.ourwrapped.data.model.Memory
 import com.ourwrapped.ui.components.MediaCollage
+import com.ourwrapped.ui.components.MediaCountLabel
 import com.ourwrapped.ui.components.RiseIn
 import com.ourwrapped.ui.components.StoryButton
 import com.ourwrapped.ui.components.formatLongDate
@@ -81,28 +80,10 @@ fun MemorySlide(memory: Memory, palette: SlidePalette, onOpenMemory: () -> Unit)
         Spacer(Modifier.height(20.dp))
         RiseIn(delayMillis = 650, distance = 16.dp) {
             Column {
-                MediaCountLabel(memory.media, palette)
+                MediaCountLabel(memory.media, palette.content)
                 Spacer(Modifier.height(8.dp))
                 StoryButton(stringResource(R.string.story_view_memory), palette, onClick = onOpenMemory)
             }
         }
-    }
-}
-
-/** "6 FOTOS · 1 VIDEO" (en singular o plural según corresponda). */
-@Composable
-private fun MediaCountLabel(media: List<MediaItem>, palette: SlidePalette) {
-    val photos = media.count { it is MediaItem.Photo }
-    val videos = media.count { it is MediaItem.Video }
-    val parts = listOfNotNull(
-        if (photos > 0) pluralStringResource(R.plurals.media_photos, photos, photos) else null,
-        if (videos > 0) pluralStringResource(R.plurals.media_videos, videos, videos) else null,
-    )
-    if (parts.isNotEmpty()) {
-        Text(
-            parts.joinToString(" · ").uppercase(),
-            style = MaterialTheme.typography.labelMedium,
-            color = palette.content.copy(alpha = 0.8f),
-        )
     }
 }

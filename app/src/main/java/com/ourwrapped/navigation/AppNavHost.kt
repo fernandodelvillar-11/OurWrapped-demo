@@ -23,6 +23,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.ourwrapped.data.model.StoryContent
+import com.ourwrapped.ui.memory.MemoryDetailScreen
 import com.ourwrapped.ui.story.StoryScreen
 import com.ourwrapped.ui.theme.SlidePalette
 import kotlinx.serialization.Serializable
@@ -77,17 +78,10 @@ fun AppNavHost(
 
         composable<MemoryRoute> { backStackEntry ->
             val route = backStackEntry.toRoute<MemoryRoute>()
-            val memory = content.memories.find { it.id == route.memoryId }
-            PlaceholderScreen(
-                title = memory?.title ?: "Recuerdo no encontrado",
-                lines = listOfNotNull(
-                    memory?.date,
-                    memory?.location,
-                    "Fotos y videos: ${memory?.media?.size ?: 0}",
-                ),
-            ) {
-                PlaceholderButton("Volver") { navController.popBackStack() }
-            }
+            MemoryDetailScreen(
+                memory = content.memories.find { it.id == route.memoryId },
+                onBack = { navController.popBackStack() },
+            )
         }
 
         composable<ArchiveRoute> {
