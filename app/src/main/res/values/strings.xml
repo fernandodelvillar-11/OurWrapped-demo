@@ -1,3 +1,18 @@
 <resources>
     <string name="app_name">OurWrapped</string>
+
+    <!-- Nombres de capítulo (aparecen bajo la barra de progreso) -->
+    <string name="chapter_cover">Portada</string>
+    <string name="chapter_intro">Introducción</string>
+    <string name="chapter_timeline">Nuestra historia</string>
+    <string name="chapter_stats">Nuestras estadísticas</string>
+    <string name="chapter_favorites">Momentos favoritos</string>
+    <string name="chapter_song">Nuestra canción</string>
+    <string name="chapter_letter">Carta final</string>
+
+    <!-- Botones de la historia -->
+    <string name="story_start">Comenzar</string>
+    <string name="story_view_memory">Ver recuerdo</string>
+    <string name="story_restart">¿Volvemos a empezar?</string>
+    <string name="story_explore">Explorar nuestros recuerdos</string>
 </resources>

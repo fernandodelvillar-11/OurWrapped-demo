@@ -39,7 +39,11 @@ fun OurWrappedApp(
         // La lectura dura milisegundos: mostramos solo el fondo para no "parpadear".
         StoryUiState.Loading -> Box(Modifier.fillMaxSize().background(SlidePalette.VINO.background))
         is StoryUiState.Error -> ContentErrorScreen(state.message)
-        is StoryUiState.Ready -> AppNavHost(content = state.content)
+        is StoryUiState.Ready -> AppNavHost(
+            content = state.content,
+            storyCompleted = state.storyCompleted,
+            onStoryFinished = viewModel::markStoryCompleted,
+        )
     }
 }
 

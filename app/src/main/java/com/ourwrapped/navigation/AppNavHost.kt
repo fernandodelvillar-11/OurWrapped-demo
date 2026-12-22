@@ -23,6 +23,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.ourwrapped.data.model.StoryContent
+import com.ourwrapped.ui.story.StoryScreen
 import com.ourwrapped.ui.theme.SlidePalette
 import kotlinx.serialization.Serializable
 
@@ -48,29 +49,30 @@ import kotlinx.serialization.Serializable
 @Composable
 fun AppNavHost(
     content: StoryContent,
+    storyCompleted: Boolean,
+    onStoryFinished: () -> Unit,
     navController: NavHostController = rememberNavController(),
 ) {
-    NavHost(navController = navController, startDestination = StoryRoute) {
+    // Primera vez: la historia completa. Después: el menú.
+    // (startDestination solo se lee al crear el grafo; cambios posteriores no reinician la navegación.)
+    val startDestination: Any = if (storyCompleted) MenuRoute else StoryRoute
+
+    NavHost(navController = navController, startDestination = startDestination) {
 
         composable<StoryRoute> {
-            PlaceholderScreen(
-                title = "Historia",
-                lines = listOf(
-                    "${content.cover.title} ${content.cover.year}",
-                    "Recuerdos: ${content.memories.size}",
-                    "Estadísticas: ${content.stats.size}",
-                    "Favoritos: ${content.favorites.size}",
-                    "Canción: ${content.song.title}",
-                ),
-            ) {
-                content.memories.firstOrNull()?.let { first ->
-                    PlaceholderButton("Abrir primer recuerdo") {
-                        navController.navigate(MemoryRoute(first.id))
+            StoryScreen(
+                content = content,
+                onOpenMemory = { id -> navController.navigate(MemoryRoute(id)) },
+                onFinished = onStoryFinished,
+                onOpenMenu = {
+                    // Si venimos del menú, volvemos a él; si no, lo abrimos quitando la historia de la pila.
+                    if (!navController.popBackStack(MenuRoute, inclusive = false)) {
+                        navController.navigate(MenuRoute) {
+                            popUpTo<StoryRoute> { inclusive = true }
+                        }
                     }
-                }
-                PlaceholderButton("Abrir archivo") { navController.navigate(ArchiveRoute) }
-                PlaceholderButton("Ir al menú") { navController.navigate(MenuRoute) }
-            }
+                },
+            )
         }
 
         composable<MemoryRoute> { backStackEntry ->
@@ -99,7 +101,8 @@ fun AppNavHost(
 
         composable<MenuRoute> {
             PlaceholderScreen(title = "Menú", lines = listOf("Aquí irán: repetir historia, capítulos y archivo.")) {
-                PlaceholderButton("Volver") { navController.popBackStack() }
+                PlaceholderButton("Ver la historia otra vez") { navController.navigate(StoryRoute) }
+                PlaceholderButton("Abrir archivo") { navController.navigate(ArchiveRoute) }
             }
         }
     }
