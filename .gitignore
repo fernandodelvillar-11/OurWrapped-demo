@@ -1,0 +1,30 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# ── Our Wrapped: contenido personal ─────────────────────────
+# Fotos y videos: NUNCA al repositorio (se respaldan aparte)
+app/src/main/assets/media/
+# Originales sin procesar, si alguna vez se dejan dentro del proyecto
+/media-originales/
+
+# ── Firma del APK (secreta, se respalda aparte) ─────────────
+*.jks
+*.keystore
+keystore.properties
+
+# ── APKs generados (contienen todas las fotos) ──────────────
+*.apk
+*.aab
