@@ -46,6 +46,7 @@ import com.ourwrapped.data.model.StoryContent
 import com.ourwrapped.ui.components.StoryButton
 import com.ourwrapped.ui.components.StoryProgressBar
 import com.ourwrapped.ui.story.chapters.CoverSlide
+import com.ourwrapped.ui.story.chapters.IntroSlide
 import com.ourwrapped.ui.theme.HeroNumber
 
 /** Fracción izquierda de la pantalla que retrocede al tocarla (el resto avanza). */
@@ -170,6 +171,10 @@ private fun SlideContent(
             CoverSlide(cover = slide.cover, onStart = onStart)
             return
         }
+        is StorySlide.IntroSlide -> {
+            IntroSlide(text = slide.text, palette = slide.palette, showTapHint = slide.showTapHint)
+            return
+        }
         else -> Unit
     }
 
@@ -186,8 +191,7 @@ private fun SlideContent(
         verticalArrangement = Arrangement.spacedBy(12.dp, androidx.compose.ui.Alignment.CenterVertically),
     ) {
         when (slide) {
-            is StorySlide.CoverSlide -> Unit // ya se dibujó arriba
-            is StorySlide.IntroSlide -> Text(slide.text, style = type.headlineLarge, color = color)
+            is StorySlide.CoverSlide, is StorySlide.IntroSlide -> Unit // ya se dibujaron arriba
             is StorySlide.MemorySlide -> {
                 Text(slide.memory.date, style = type.labelMedium, color = color)
                 Text(slide.memory.title, style = type.displaySmall, color = color)

@@ -28,3 +28,9 @@ keystore.properties
 # ── APKs generados (contienen todas las fotos) ──────────────
 *.apk
 *.aab
+
+# Registros de fallos de la JVM (si Gradle se queda sin memoria)
+hs_err_pid*.log
+replay_pid*.log
+# Datos temporales del compilador de Kotlin
+.kotlin/

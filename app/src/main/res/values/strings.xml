@@ -15,6 +15,7 @@
 
     <!-- Botones de la historia -->
     <string name="story_start">Comenzar</string>
+    <string name="story_tap_hint">Toca para continuar</string>
     <string name="story_view_memory">Ver recuerdo</string>
     <string name="story_restart">¿Volvemos a empezar?</string>
     <string name="story_explore">Explorar nuestros recuerdos</string>

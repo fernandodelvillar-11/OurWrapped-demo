@@ -36,7 +36,12 @@ sealed interface StorySlide {
         override val palette = SlidePalette.VINO
     }
 
-    data class IntroSlide(val text: String, override val palette: SlidePalette) : StorySlide {
+    /** @param showTapHint muestra "Toca para continuar" (solo en la primera, para enseñar el gesto). */
+    data class IntroSlide(
+        val text: String,
+        override val palette: SlidePalette,
+        val showTapHint: Boolean,
+    ) : StorySlide {
         override val chapter = Chapter.INTRO
     }
 
@@ -77,7 +82,7 @@ fun buildSlides(content: StoryContent): List<StorySlide> = buildList {
     add(StorySlide.CoverSlide(content.cover))
 
     content.intro.paragraphs.forEachIndexed { i, text ->
-        add(StorySlide.IntroSlide(text, alternate(i, SlidePalette.NOCHE, SlidePalette.VINO)))
+        add(StorySlide.IntroSlide(text, alternate(i, SlidePalette.NOCHE, SlidePalette.VINO), showTapHint = i == 0))
     }
 
     // Los recuerdos se ordenan por fecha, aunque en el JSON estén desordenados.
