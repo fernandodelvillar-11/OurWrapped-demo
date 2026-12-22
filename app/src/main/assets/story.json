@@ -1,0 +1,81 @@
+{
+  "cover": {
+    "title": "Our Wrapped",
+    "year": 2026,
+    "tagline": "Un año, miles de recuerdos y una persona con quien volvería a vivirlo todo.",
+    "photo": "media/portada.jpg"
+  },
+  "intro": {
+    "paragraphs": [
+      "[Texto de introducción, párrafo 1]",
+      "[Texto de introducción, párrafo 2]"
+    ]
+  },
+  "memories": [
+    {
+      "id": "recuerdo-01",
+      "date": "2026-01-01",
+      "title": "[Título del recuerdo 1]",
+      "description": "[Descripción breve del recuerdo 1]",
+      "location": "[Lugar]",
+      "media": [
+        { "type": "photo", "path": "media/recuerdo-01/foto-1.jpg" },
+        { "type": "photo", "path": "media/recuerdo-01/foto-2.jpg", "caption": "[Pie de foto opcional]" },
+        { "type": "video", "path": "media/recuerdo-01/video-1.mp4", "poster": "media/recuerdo-01/video-1.jpg" }
+      ]
+    },
+    {
+      "id": "recuerdo-02",
+      "date": "2026-02-01",
+      "title": "[Título del recuerdo 2]",
+      "description": "[Descripción breve del recuerdo 2]",
+      "media": [
+        { "type": "photo", "path": "media/recuerdo-02/foto-1.jpg" }
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "id": "citas",
+      "lead": "Este año tuvimos",
+      "value": "[N]",
+      "label": "citas",
+      "comment": "[Comentario personal sobre este dato]"
+    },
+    {
+      "id": "lugar",
+      "lead": "Nuestro lugar más visitado fue",
+      "value": "[Lugar]",
+      "label": "[veces que fuimos]"
+    }
+  ],
+  "favorites": [
+    {
+      "rank": 1,
+      "title": "[Momento favorito 1]",
+      "reason": "[Por qué es especial]",
+      "media": [
+        { "type": "photo", "path": "media/favorito-1/foto-1.jpg" }
+      ]
+    }
+  ],
+  "song": {
+    "title": "[Nombre de la canción]",
+    "artist": "[Artista]",
+    "cover": "media/cancion-portada.jpg",
+    "description": "[Por qué es nuestra canción]",
+    "spotifyUrl": "https://open.spotify.com/",
+    "youtubeUrl": "https://www.youtube.com/"
+  },
+  "letter": {
+    "photo": "media/carta.jpg",
+    "paragraphs": [
+      "[Carta, párrafo 1]",
+      "[Carta, párrafo 2]"
+    ],
+    "closing": "Y si este año fue así de bonito, imagina todo lo que todavía nos queda por vivir."
+  },
+  "archive": [
+    { "type": "photo", "path": "media/archivo/foto-1.jpg" }
+  ]
+}
