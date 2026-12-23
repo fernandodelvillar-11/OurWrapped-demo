@@ -32,6 +32,8 @@
     <string name="action_back">Volver</string>
     <string name="action_close">Cerrar</string>
     <string name="memory_not_found">No encontramos este recuerdo</string>
+    <string name="action_play">Reproducir</string>
+    <string name="video_error">Este video no se pudo reproducir</string>
 
     <!-- Contadores de fotos y videos. "plurals" elige la forma según el número (1 foto / 2 fotos). -->
     <plurals name="media_photos">

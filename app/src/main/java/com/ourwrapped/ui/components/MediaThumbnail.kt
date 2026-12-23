@@ -20,7 +20,8 @@ import com.ourwrapped.ui.theme.Noche
 
 /**
  * Miniatura de una foto o un video.
- * Los videos muestran su imagen de portada ("poster") con un botón de reproducir encima.
+ * Los videos muestran su imagen de portada ("poster"), o su primer fotograma si no tienen,
+ * con un botón de reproducir encima.
  */
 @Composable
 fun MediaThumbnail(item: MediaItem, modifier: Modifier = Modifier) {
@@ -28,8 +29,12 @@ fun MediaThumbnail(item: MediaItem, modifier: Modifier = Modifier) {
         when (item) {
             is MediaItem.Photo -> AssetImage(item.path, contentDescription = item.caption, modifier = Modifier.fillMaxSize())
             is MediaItem.Video -> {
-                item.poster?.let { poster ->
+                // Con portada: la portada. Sin portada: el primer fotograma del propio video.
+                val poster = item.poster
+                if (poster != null) {
                     AssetImage(poster, contentDescription = item.caption, modifier = Modifier.fillMaxSize())
+                } else {
+                    VideoFirstFrame(item.path, Modifier.fillMaxSize())
                 }
                 Box(
                     Modifier

@@ -21,7 +21,7 @@
       "media": [
         { "type": "photo", "path": "media/recuerdo-01/foto-1.jpg" },
         { "type": "photo", "path": "media/recuerdo-01/foto-2.jpg", "caption": "[Pie de foto opcional]" },
-        { "type": "video", "path": "media/recuerdo-01/video-1.mp4", "poster": "media/recuerdo-01/video-1.jpg" }
+        { "type": "video", "path": "media/recuerdo-01/video-1.mp4" }
       ]
     },
     {

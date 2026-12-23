@@ -13,11 +13,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -29,7 +27,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -74,7 +71,8 @@ fun MediaViewer(media: List<MediaItem>, startIndex: Int, onClose: () -> Unit) {
                         indication = null,
                     ) { controlsVisible = !controlsVisible },
             ) {
-                ViewerPage(media[page])
+                // Solo la página visible está "activa": así solo ella reproduce video.
+                ViewerPage(media[page], isActive = page == pagerState.settledPage)
             }
         }
 
@@ -91,7 +89,7 @@ fun MediaViewer(media: List<MediaItem>, startIndex: Int, onClose: () -> Unit) {
 
 /** Una página del visor: la foto completa (sin recortar) o el video. */
 @Composable
-private fun ViewerPage(item: MediaItem) {
+private fun ViewerPage(item: MediaItem, isActive: Boolean) {
     when (item) {
         // ContentScale.Fit: la foto entera, sin recortar (pueden quedar bandas a los lados).
         is MediaItem.Photo -> AssetImage(
@@ -100,26 +98,7 @@ private fun ViewerPage(item: MediaItem) {
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Fit,
         )
-        // PROVISIONAL (hito 3.9): la reproducción con Media3 llega en el hito 3.10.
-        is MediaItem.Video -> Box(Modifier.fillMaxSize()) {
-            item.poster?.let {
-                AssetImage(it, item.caption, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-            }
-            Box(
-                Modifier
-                    .align(Alignment.Center)
-                    .size(72.dp)
-                    .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = 0.45f)),
-            ) {
-                Icon(
-                    painterResource(R.drawable.ic_play),
-                    contentDescription = null,
-                    tint = Claro,
-                    modifier = Modifier.align(Alignment.Center).size(36.dp),
-                )
-            }
-        }
+        is MediaItem.Video -> VideoPage(video = item, isActive = isActive)
     }
 }
 
