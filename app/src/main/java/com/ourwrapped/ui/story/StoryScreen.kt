@@ -55,6 +55,7 @@ private const val BACK_TAP_ZONE = 0.3f
  * @param onOpenMemory abrir el detalle de un recuerdo (la historia se conserva en su posición).
  * @param onFinished se llama al llegar a la última pantalla (para guardar "completada").
  * @param onOpenMenu ir al menú de exploración.
+ * @param startChapter capítulo en el que empezar (desde el menú "Capítulos"); null = la portada.
  */
 @Composable
 fun StoryScreen(
@@ -62,10 +63,14 @@ fun StoryScreen(
     onOpenMemory: (memoryId: String) -> Unit,
     onFinished: () -> Unit,
     onOpenMenu: () -> Unit,
+    startChapter: Chapter? = null,
 ) {
     val slides = remember(content) { buildSlides(content) }
     // rememberSaveable: la posición sobrevive al ir a un recuerdo y volver.
-    var index by rememberSaveable { mutableIntStateOf(0) }
+    // El valor inicial (la primera slide del capítulo pedido) solo se usa la primera vez.
+    var index by rememberSaveable {
+        mutableIntStateOf(slides.indexOfFirst { it.chapter == startChapter }.coerceAtLeast(0))
+    }
     val current = index.coerceIn(0, slides.lastIndex)
     val slide = slides[current]
 

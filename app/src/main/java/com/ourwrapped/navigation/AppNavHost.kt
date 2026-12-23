@@ -1,31 +1,17 @@
 package com.ourwrapped.navigation
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.ourwrapped.data.model.StoryContent
+import com.ourwrapped.ui.gallery.ArchiveScreen
 import com.ourwrapped.ui.memory.MemoryDetailScreen
+import com.ourwrapped.ui.menu.MenuScreen
+import com.ourwrapped.ui.story.Chapter
 import com.ourwrapped.ui.story.StoryScreen
-import com.ourwrapped.ui.theme.SlidePalette
 import kotlinx.serialization.Serializable
 
 // ── Rutas ───────────────────────────────────────────────────────────────
@@ -33,8 +19,12 @@ import kotlinx.serialization.Serializable
 // "direcciones" con tipos: si una ruta necesita datos (como el id del
 // recuerdo), se declaran como propiedades y el compilador verifica que se pasen.
 
-/** El recorrido guiado (todos los capítulos en secuencia). */
-@Serializable data object StoryRoute
+/**
+ * El recorrido guiado (todos los capítulos en secuencia).
+ * [startChapter]: nombre del capítulo en el que empezar (p. ej. "LETTER"); null = desde la portada.
+ * Se guarda como texto porque las rutas solo admiten tipos simples.
+ */
+@Serializable data class StoryRoute(val startChapter: String? = null)
 
 /** Menú que aparece cuando la historia ya se completó una vez. */
 @Serializable data object MenuRoute
@@ -56,13 +46,15 @@ fun AppNavHost(
 ) {
     // Primera vez: la historia completa. Después: el menú.
     // (startDestination solo se lee al crear el grafo; cambios posteriores no reinician la navegación.)
-    val startDestination: Any = if (storyCompleted) MenuRoute else StoryRoute
+    val startDestination: Any = if (storyCompleted) MenuRoute else StoryRoute()
 
     NavHost(navController = navController, startDestination = startDestination) {
 
-        composable<StoryRoute> {
+        composable<StoryRoute> { backStackEntry ->
+            val route = backStackEntry.toRoute<StoryRoute>()
             StoryScreen(
                 content = content,
+                startChapter = route.startChapter?.let { name -> Chapter.entries.find { it.name == name } },
                 onOpenMemory = { id -> navController.navigate(MemoryRoute(id)) },
                 onFinished = onStoryFinished,
                 onOpenMenu = {
@@ -85,50 +77,20 @@ fun AppNavHost(
         }
 
         composable<ArchiveRoute> {
-            val total = content.archive.size +
-                content.memories.sumOf { it.media.size } +
-                content.favorites.sumOf { it.media.size }
-            PlaceholderScreen(title = "Archivo", lines = listOf("Elementos en total: $total")) {
-                PlaceholderButton("Volver") { navController.popBackStack() }
-            }
+            ArchiveScreen(
+                content = content,
+                onBack = { navController.popBackStack() },
+                onOpenMemory = { id -> navController.navigate(MemoryRoute(id)) },
+            )
         }
 
         composable<MenuRoute> {
-            PlaceholderScreen(title = "Menú", lines = listOf("Aquí irán: repetir historia, capítulos y archivo.")) {
-                PlaceholderButton("Ver la historia otra vez") { navController.navigate(StoryRoute) }
-                PlaceholderButton("Abrir archivo") { navController.navigate(ArchiveRoute) }
-            }
+            MenuScreen(
+                content = content,
+                onReplay = { navController.navigate(StoryRoute()) },
+                onOpenChapter = { chapter -> navController.navigate(StoryRoute(startChapter = chapter.name)) },
+                onOpenArchive = { navController.navigate(ArchiveRoute) },
+            )
         }
     }
-}
-
-// ── TEMPORAL (hito 2.2) ─────────────────────────────────────────────────
-// Pantallas provisionales para probar la navegación. Se irán reemplazando
-// por las pantallas reales en la Etapa 3.
-
-@Composable
-private fun PlaceholderScreen(
-    title: String,
-    lines: List<String>,
-    actions: @Composable ColumnScope.() -> Unit,
-) {
-    val palette = SlidePalette.NOCHE
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(palette.background)
-            .windowInsetsPadding(WindowInsets.safeDrawing)
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text(title, style = MaterialTheme.typography.displaySmall, color = palette.content)
-        lines.forEach { Text(it, style = MaterialTheme.typography.bodyLarge, color = palette.content) }
-        Spacer(Modifier.height(12.dp))
-        actions()
-    }
-}
-
-@Composable
-private fun PlaceholderButton(label: String, onClick: () -> Unit) {
-    Button(onClick = onClick) { Text(label) }
 }

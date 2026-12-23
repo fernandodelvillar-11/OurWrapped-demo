@@ -33,6 +33,15 @@
     <string name="action_close">Cerrar</string>
     <string name="memory_not_found">No encontramos este recuerdo</string>
     <string name="action_play">Reproducir</string>
+
+    <!-- Menú y archivo -->
+    <string name="menu_replay">Ver la historia otra vez</string>
+    <string name="menu_chapters">Capítulos</string>
+    <string name="menu_archive_hint">Todas nuestras fotos y videos</string>
+    <string name="archive_title">Archivo</string>
+    <string name="archive_favorite_kicker">Favorito #%1$d</string>
+    <string name="archive_more_kicker">Y además</string>
+    <string name="archive_more_title">Más recuerdos</string>
     <string name="video_error">Este video no se pudo reproducir</string>
 
     <!-- Contadores de fotos y videos. "plurals" elige la forma según el número (1 foto / 2 fotos). -->
