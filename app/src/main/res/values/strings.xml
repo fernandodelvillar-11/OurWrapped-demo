@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">OurWrapped</string>
+    <string name="app_name">Our Wrapped</string>
 
     <!-- Nombres de capítulo (aparecen bajo la barra de progreso) -->
     <string name="chapter_cover">Portada</string>

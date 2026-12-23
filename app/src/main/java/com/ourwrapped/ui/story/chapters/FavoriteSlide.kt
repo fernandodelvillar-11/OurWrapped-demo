@@ -39,7 +39,7 @@ private const val TOP_REVEAL_DELAY_MS = 1400
  * Posición en grande, título, collage y el motivo por el que es especial.
  */
 @Composable
-fun FavoriteSlide(favorite: Favorite, palette: SlidePalette) {
+fun FavoriteSlide(favorite: Favorite, palette: SlidePalette, onOpenMedia: (index: Int) -> Unit) {
     val isTop = favorite.rank == 1
     val extraDelay = if (isTop) TOP_REVEAL_DELAY_MS else 0
 
@@ -78,7 +78,13 @@ fun FavoriteSlide(favorite: Favorite, palette: SlidePalette) {
 
         if (favorite.media.isNotEmpty()) {
             RiseIn(modifier = Modifier.weight(1f).fillMaxWidth(), delayMillis = 500 + extraDelay, distance = 48.dp) {
-                MediaCollage(media = favorite.media, backdropColor = palette.accent, modifier = Modifier.fillMaxSize())
+                // Tocar una foto del collage la abre a pantalla completa.
+                MediaCollage(
+                    media = favorite.media,
+                    backdropColor = palette.accent,
+                    modifier = Modifier.fillMaxSize(),
+                    onTileClick = onOpenMedia,
+                )
             }
         } else {
             Spacer(Modifier.weight(1f))

@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -36,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.ourwrapped.data.model.StoryContent
 import com.ourwrapped.ui.components.ImmersiveMode
 import com.ourwrapped.ui.components.StoryProgressBar
+import com.ourwrapped.ui.gallery.MediaViewer
 import com.ourwrapped.ui.story.chapters.CoverSlide
 import com.ourwrapped.ui.story.chapters.IntroSlide
 import com.ourwrapped.ui.story.chapters.MemorySlide
@@ -73,6 +75,8 @@ fun StoryScreen(
     }
     val current = index.coerceIn(0, slides.lastIndex)
     val slide = slides[current]
+    // Foto del favorito abierta en el visor (null = visor cerrado).
+    var viewerIndex by rememberSaveable { mutableStateOf<Int?>(null) }
 
     ImmersiveMode()
 
@@ -113,6 +117,7 @@ fun StoryScreen(
                 slide = slides[slideIndex],
                 onStart = { index = 1 },
                 onOpenMemory = onOpenMemory,
+                onOpenMedia = { viewerIndex = it },
                 onRestart = { index = 0 },
                 onOpenMenu = onOpenMenu,
             )
@@ -120,6 +125,14 @@ fun StoryScreen(
 
         if (slide.chapter != Chapter.COVER) {
             ChapterHeader(slides = slides, current = current, color = contentColor)
+        }
+
+        // El visor va al final del Box para dibujarse ENCIMA de todo (también de la barra de progreso).
+        // Mientras está abierto, sus toques no llegan a la historia: no se avanza por accidente.
+        val viewerMedia = (slide as? StorySlide.FavoriteSlide)?.favorite?.media
+        val openIndex = viewerIndex
+        if (viewerMedia != null && openIndex != null) {
+            MediaViewer(media = viewerMedia, startIndex = openIndex, onClose = { viewerIndex = null }, immersive = false)
         }
     }
 }
@@ -163,6 +176,7 @@ private fun SlideContent(
     slide: StorySlide,
     onStart: () -> Unit,
     onOpenMemory: (String) -> Unit,
+    onOpenMedia: (Int) -> Unit,
     onRestart: () -> Unit,
     onOpenMenu: () -> Unit,
 ) {
@@ -175,7 +189,7 @@ private fun SlideContent(
             onOpenMemory = { onOpenMemory(slide.memory.id) },
         )
         is StorySlide.StatSlide -> StatSlide(stat = slide.stat, palette = slide.palette)
-        is StorySlide.FavoriteSlide -> FavoriteSlide(favorite = slide.favorite, palette = slide.palette)
+        is StorySlide.FavoriteSlide -> FavoriteSlide(favorite = slide.favorite, palette = slide.palette, onOpenMedia = onOpenMedia)
         is StorySlide.SongSlide -> SongSlide(song = slide.song)
         is StorySlide.LetterSlide -> LetterSlide(letter = slide.letter)
         is StorySlide.ClosingSlide -> ClosingSlide(closing = slide.closing, onRestart = onRestart, onOpenMenu = onOpenMenu)

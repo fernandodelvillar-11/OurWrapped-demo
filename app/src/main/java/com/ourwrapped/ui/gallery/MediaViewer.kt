@@ -44,16 +44,18 @@ import com.ourwrapped.ui.theme.Noche
  * Visor a pantalla completa: se desliza entre fotos/videos con el dedo.
  * Un toque oculta o muestra los controles (contador, cerrar, pie de foto).
  * El gesto "atrás" lo cierra.
+ * [immersive]: ocultar las barras del sistema; false si la pantalla de debajo ya las oculta.
  *
  * Se usa como capa encima de otra pantalla (detalle de recuerdo, archivo…),
  * no como ruta de navegación: así no hay que codificar listas de fotos en la ruta.
  */
 @Composable
-fun MediaViewer(media: List<MediaItem>, startIndex: Int, onClose: () -> Unit) {
+fun MediaViewer(media: List<MediaItem>, startIndex: Int, onClose: () -> Unit, immersive: Boolean = true) {
     val pagerState = rememberPagerState(initialPage = startIndex.coerceIn(0, media.lastIndex)) { media.size }
     var controlsVisible by remember { mutableStateOf(true) }
 
-    ImmersiveMode()
+    // Dentro de la historia (que ya oculta las barras) no se activa: al cerrarse las volvería a mostrar.
+    if (immersive) ImmersiveMode()
     BackHandler(onBack = onClose)
 
     Box(Modifier.fillMaxSize().background(Noche)) {
