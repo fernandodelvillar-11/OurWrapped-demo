@@ -66,12 +66,15 @@ fun MemoryDetailScreen(memory: Memory?, onBack: () -> Unit) {
         ) {
             // "span = maxLineSpan": este elemento ocupa toda la fila (las 2 columnas).
             item(span = { GridItemSpan(maxLineSpan) }) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        painterResource(R.drawable.ic_arrow_back),
-                        contentDescription = stringResource(R.string.action_back),
-                        tint = palette.content,
-                    )
+                // El Box ocupa la fila; sin él, el botón se estira a todo el ancho y la flecha queda centrada.
+                Box(Modifier.fillMaxWidth()) {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            painterResource(R.drawable.ic_arrow_back),
+                            contentDescription = stringResource(R.string.action_back),
+                            tint = palette.content,
+                        )
+                    }
                 }
             }
 
