@@ -23,11 +23,11 @@ class StoryJsonTest {
     }
 
     @Test
-    fun `cada recuerdo respeta el maximo de 9 fotos o 3 videos`() {
+    fun `cada recuerdo respeta el maximo de 12 fotos y 3 videos`() {
         content.memories.forEach { memory ->
             val photos = memory.media.count { it is MediaItem.Photo }
             val videos = memory.media.count { it is MediaItem.Video }
-            assertTrue("'${memory.id}' tiene $photos fotos (máx. 9)", photos <= 9)
+            assertTrue("'${memory.id}' tiene $photos fotos (máx. 12)", photos <= 12)
             assertTrue("'${memory.id}' tiene $videos videos (máx. 3)", videos <= 3)
         }
     }

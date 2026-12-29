@@ -53,7 +53,7 @@ data class Memory(
     val title: String,
     val description: String,
     val location: String? = null,
-    /** Hasta 9 fotos o 3 videos. */
+    /** Hasta 12 fotos y 3 videos. */
     val media: List<MediaItem> = emptyList(),
 )
 
