@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.ourwrapped.R
 import com.ourwrapped.data.model.Favorite
@@ -67,12 +70,13 @@ fun FavoriteSlide(favorite: Favorite, palette: SlidePalette, onOpenMedia: (index
             )
         }
         RiseIn(delayMillis = 350 + extraDelay) {
-            Text(
-                favorite.title,
-                style = MaterialTheme.typography.displaySmall,
-                color = palette.content,
+            // El tamaño baja solo hasta que la frase completa quepa en 2 líneas (pantallas angostas o letra grande).
+            BasicText(
+                text = favorite.title,
+                style = MaterialTheme.typography.displaySmall.copy(color = palette.content, lineHeight = 1.05.em),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
+                autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = 38.sp, stepSize = 1.sp),
             )
         }
 
