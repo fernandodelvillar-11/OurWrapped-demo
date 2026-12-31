@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OurWrapped"
+rootProject.name = "OurWrapped-demo"
 include(":app")

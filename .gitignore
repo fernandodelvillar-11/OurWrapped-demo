@@ -14,9 +14,10 @@
 .cxx
 local.properties
 
-# ── Our Wrapped: contenido personal ─────────────────────────
-# Fotos y videos: NUNCA al repositorio (se respaldan aparte)
-app/src/main/assets/media/
+# ── Contenido personal ──────────────────────────────────────
+# Las imágenes de assets/media/ de ESTE repo son ilustraciones de ejemplo.
+# Si pones tus propias fotos, descomenta la línea siguiente para no publicarlas:
+# app/src/main/assets/media/
 # Originales sin procesar, si alguna vez se dejan dentro del proyecto
 /media-originales/
 

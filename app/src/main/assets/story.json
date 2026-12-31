@@ -2,81 +2,158 @@
   "cover": {
     "title": "Our Wrapped",
     "year": 2026,
-    "tagline": "Un año, miles de recuerdos y una persona con quien volvería a vivirlo todo.",
+    "tagline": "Un año, miles de recuerdos y ganas de repetirlo todo.",
     "photo": "media/portada.jpg"
   },
   "intro": {
     "paragraphs": [
       "Antes de terminar este año, quiero mostrarte algo.",
-      "Un pequeño recorrido por todos esos momentos que hicieron especial nuestro 2026."
+      "Un pequeño recorrido por los momentos que lo hicieron especial."
     ]
   },
   "memories": [
     {
       "id": "recuerdo-01",
-      "date": "2026-01-01",
-      "title": "[Título del recuerdo 1]",
-      "description": "[Descripción breve del recuerdo 1]",
-      "location": "[Lugar]",
+      "date": "2026-01-18",
+      "title": "Primer viaje del año",
+      "description": "Salimos sin plan y terminamos viendo el atardecer desde la cima.",
+      "location": "La montaña",
       "media": [
-        { "type": "photo", "path": "media/recuerdo-01/foto-1.jpg" },
-        { "type": "photo", "path": "media/recuerdo-01/foto-2.jpg", "caption": "[Pie de foto opcional]" },
-        { "type": "video", "path": "media/recuerdo-01/video-1.mp4" }
+        {
+          "type": "photo",
+          "path": "media/recuerdo-01/foto-1.jpg",
+          "caption": "La vista desde arriba"
+        },
+        {
+          "type": "photo",
+          "path": "media/recuerdo-01/foto-2.jpg"
+        },
+        {
+          "type": "photo",
+          "path": "media/recuerdo-01/foto-3.jpg"
+        }
       ]
     },
     {
       "id": "recuerdo-02",
-      "date": "2026-02-01",
-      "title": "[Título del recuerdo 2]",
-      "description": "[Descripción breve del recuerdo 2]",
+      "date": "2026-05-09",
+      "title": "Fin de semana en la costa",
+      "description": "Caminatas largas, mucho viento y el mejor café del año.",
+      "location": "La playa",
       "media": [
-        { "type": "photo", "path": "media/recuerdo-02/foto-1.jpg" }
+        {
+          "type": "photo",
+          "path": "media/recuerdo-02/foto-1.jpg",
+          "caption": "Llegando a la costa"
+        },
+        {
+          "type": "photo",
+          "path": "media/recuerdo-02/foto-2.jpg"
+        },
+        {
+          "type": "photo",
+          "path": "media/recuerdo-02/foto-3.jpg",
+          "caption": "Última tarde"
+        },
+        {
+          "type": "photo",
+          "path": "media/recuerdo-02/foto-4.jpg"
+        },
+        {
+          "type": "photo",
+          "path": "media/recuerdo-02/foto-5.jpg"
+        }
+      ]
+    },
+    {
+      "id": "recuerdo-03",
+      "date": "2026-10-24",
+      "title": "Noche de estrellas",
+      "description": "Hacía frío, pero nadie quería irse a dormir.",
+      "location": "El lago",
+      "media": [
+        {
+          "type": "photo",
+          "path": "media/recuerdo-03/foto-1.jpg"
+        },
+        {
+          "type": "photo",
+          "path": "media/recuerdo-03/foto-2.jpg"
+        }
       ]
     }
   ],
   "stats": [
     {
-      "id": "citas",
-      "lead": "Este año tuvimos",
-      "value": "[N]",
-      "label": "citas",
-      "comment": "[Comentario personal sobre este dato]"
+      "id": "salidas",
+      "lead": "Este año hicimos",
+      "value": "24",
+      "label": "salidas",
+      "comment": "El próximo año vamos por más."
     },
     {
-      "id": "lugar",
-      "lead": "Nuestro lugar más visitado fue",
-      "value": "[Lugar]",
-      "label": "[veces que fuimos]"
+      "id": "panorama",
+      "lead": "El panorama que más repetimos fue",
+      "value": "Salir a caminar",
+      "label": "11 veces"
     }
   ],
   "favorites": [
     {
       "rank": 1,
-      "title": "[Momento favorito 1]",
-      "reason": "[Por qué es especial]",
+      "title": "El viaje a la montaña",
+      "reason": "Porque salió mejor que cualquier plan.",
       "media": [
-        { "type": "photo", "path": "media/favorito-1/foto-1.jpg" }
+        {
+          "type": "photo",
+          "path": "media/favorito-1/foto-1.jpg"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "La noche en el lago",
+      "reason": "Por el silencio y las estrellas.",
+      "media": [
+        {
+          "type": "photo",
+          "path": "media/favorito-2/foto-1.jpg"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Los cafés en la costa",
+      "reason": "Porque ahí empezaron las mejores conversaciones.",
+      "media": [
+        {
+          "type": "photo",
+          "path": "media/favorito-3/foto-1.jpg"
+        }
       ]
     }
   ],
   "song": {
-    "title": "[Nombre de la canción]",
-    "artist": "[Artista]",
+    "title": "Tu canción favorita",
+    "artist": "Artista de ejemplo",
     "cover": "media/cancion-portada.jpg",
-    "description": "[Por qué es nuestra canción]",
+    "description": "Aquí va el motivo por el que esta canción resume el año.",
     "spotifyUrl": "https://open.spotify.com/"
   },
   "letter": {
     "photo": "media/carta.jpg",
     "paragraphs": [
-      "[Carta, párrafo 1]",
-      "[Carta, párrafo 2]",
-      "[Carta, párrafo 3]"
-
+      "Esta es una carta de ejemplo.",
+      "Cada párrafo aparece poco a poco mientras la foto se desvanece.",
+      "Reemplázala por tus propias palabras."
     ],
-    "closing": "Y si este año fue así de bonito, imagina todo lo que todavía nos queda por vivir."
+    "closing": "Y si este año fue así, imagina todo lo que queda por vivir."
   },
   "archive": [
-    { "type": "photo", "path": "media/archivo/foto-1.jpg" }
+    {
+      "type": "photo",
+      "path": "media/archivo/foto-1.jpg",
+      "caption": "Foto extra que solo aparece en el Archivo"
+    }
   ]
 }
